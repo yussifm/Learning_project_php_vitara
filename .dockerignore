@@ -1,0 +1,6 @@
+/vendor/
+/storage/*.sqlite*
+.git/
+.env
+.phpunit.result.cache
+.DS_Store
