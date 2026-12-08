@@ -55,6 +55,12 @@ return [
             'username' => $env('MYSQLUSER', $env('DB_USERNAME', 'root')),
             'password' => $env('MYSQLPASSWORD', $env('DB_PASSWORD', '')),
             'charset' => 'utf8mb4', // Full UTF-8 support for international characters.
+            // Enable TLS automatically for TiDB Cloud hosts or when DB_SSL=true is configured.
+            'ssl' => filter_var(
+                $env('DB_SSL', str_ends_with($mysqlHost, '.tidbcloud.com') ? 'true' : 'false'),
+                FILTER_VALIDATE_BOOLEAN
+            ),
+            'ssl_ca' => $env('DB_SSL_CA', ''),
         ],
     ],
 ];

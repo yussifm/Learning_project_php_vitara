@@ -41,6 +41,27 @@ class Database
         if ($driver === 'mysql') {
             $mysql = $config['mysql'] ?? $config;
 
+            // Enable TLS/SSL when connecting to cloud MySQL providers (such as TiDB Cloud Starter).
+            if (!empty($mysql['ssl']) || !empty($mysql['ssl_ca'])) {
+                $caPath = (string) ($mysql['ssl_ca'] ?? '');
+                if ($caPath === '') {
+                    foreach (['/etc/ssl/certs/ca-certificates.crt', '/etc/ssl/cert.pem'] as $defaultCa) {
+                        if (is_file($defaultCa)) {
+                            $caPath = $defaultCa;
+                            break;
+                        }
+                    }
+                }
+
+                if ($caPath !== '') {
+                    // Use Pdo\Mysql::ATTR_SSL_CA on PHP 8.4+ to avoid deprecation notices, with fallback for 8.3.
+                    $sslCaAttr = class_exists(\Pdo\Mysql::class)
+                        ? \Pdo\Mysql::ATTR_SSL_CA
+                        : PDO::MYSQL_ATTR_SSL_CA;
+                    $options[$sslCaAttr] = $caPath;
+                }
+            }
+
             // Build the MySQL DSN (Data Source Name) connection string.
             $dsn = sprintf(
                 'mysql:host=%s;port=%s;dbname=%s;charset=%s',

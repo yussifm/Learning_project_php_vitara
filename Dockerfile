@@ -2,10 +2,11 @@
 # Packages PHP 8.4 + Apache + SQLite/MySQL PDO extensions for Railway, Render, or Fly.io.
 FROM php:8.4-apache
 
-# 1. Install SQLite dev headers + unzip/git for Composer, compile PDO extensions,
-#    switch Apache to prefork MPM (required by mod_php), and enable mod_rewrite for .htaccess.
+# 1. Install CA certificates (for TLS MySQL hosts like TiDB Cloud), SQLite dev headers +
+#    unzip/git for Composer, compile PDO extensions, switch Apache to prefork MPM
+#    (required by mod_php), and enable mod_rewrite for .htaccess.
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends libsqlite3-dev unzip git \
+    && apt-get install -y --no-install-recommends ca-certificates libsqlite3-dev unzip git \
     && docker-php-ext-install pdo pdo_sqlite pdo_mysql \
     && a2dismod mpm_event mpm_worker || true \
     && a2enmod mpm_prefork rewrite \

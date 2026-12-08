@@ -45,21 +45,33 @@ Use this breakdown when walking someone through the codebase from top to bottom:
 
 ---
 
-## Hosting on Modern Cloud PaaS (Railway, Render, Fly.io)
+## Free Cloud Hosting Guide (Recommended: Render.com Free Tier)
 
-This repository includes a production `Dockerfile` (`php:8.4-apache` + `pdo_sqlite` + `pdo_mysql` + `mod_rewrite`) and `docker/start.sh`, which binds Apache dynamically to `$PORT`.
+This repository includes a production `Dockerfile` (`php:8.4-apache` + `pdo_sqlite` + `pdo_mysql` + `mod_rewrite`), `docker/start.sh` (binds Apache to `$PORT`), and `render.yaml` for one-click Blueprint deploys on **Render.com** (\$0/month, no credit card required, automatic HTTPS).
 
-### Option A: Zero-Config SQLite + Persistent Volume
-Good for single-instance demos where you do not want to provision a separate database server:
+### Option A: Fastest Free Deploy on Render (Built-in SQLite Demo)
+Best when you want a live link in under 3 minutes with zero external database setup:
 
-1. **Railway**: Create a new project from your GitHub repo -> Railway detects `Dockerfile` -> attach a Volume mounted at `/data` -> set `DB_SQLITE_PATH=/data/database.sqlite`.
-2. **Render**: Create a new **Web Service** (Docker runtime) -> add a Disk mounted at `/var/data` -> set `DB_SQLITE_PATH=/var/data/database.sqlite`.
-3. **Fly.io**: Run `fly launch` (detects `Dockerfile`) -> create a volume (`fly volumes create shelfmark_data --size 1`) -> mount `/data` in `fly.toml` and set `DB_SQLITE_PATH=/data/database.sqlite`.
+1. Push this folder to a **GitHub** repository.
+2. Sign in to **Render.com** -> click **New +** -> **Blueprint** (or **Web Service** -> Docker runtime -> **Free** plan) -> select your repository -> click **Deploy**.
+3. Open your `https://<app-name>.onrender.com` URL. `Core\DatabaseSeeder` automatically creates the SQLite schema and seeds `demo@readingroom.app` (`password123`).
 
-### Option B: Managed MySQL (Recommended for Multi-Instance Production)
-1. Provision a MySQL database (for example, add a **MySQL** service in Railway).
-2. On **Railway**, referencing the MySQL service's `MYSQLHOST`, `MYSQLPORT`, `MYSQLDATABASE`, `MYSQLUSER`, and `MYSQLPASSWORD` environment variables is detected automatically by `config.php`.
-3. On any other host, set:
+> Note on Render Free Tier: Free web services spin down after 15 minutes of no traffic (~1 minute cold start on wake) and use an ephemeral filesystem, so new books created during a session reset back to the 4 seeded sample books whenever the container restarts.
+
+### Option B: 100% Free Permanent Data (Render Free + TiDB Cloud Starter MySQL)
+To keep user accounts and books saved permanently for \$0/month:
+
+1. Create a free **TiDB Cloud Starter** cluster (MySQL-compatible, 5 GiB free storage, no credit card) and create a database (for example `shelfmark`) plus a SQL user/password.
+2. In **Render Dashboard -> your service -> Environment**, add:
    - `DB_CONNECTION=mysql`
-   - `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`
-4. On the first request, `Core\DatabaseSeeder` creates the MySQL tables (`database/schema.mysql.sql`) and seeds the demo user and sample books automatically.
+   - `DB_HOST=<your-tidb-host>` (for example `gateway01.us-east-1.prod.aws.tidbcloud.com`)
+   - `DB_PORT=4000`
+   - `DB_DATABASE=shelfmark`
+   - `DB_USERNAME=<your-tidb-username>`
+   - `DB_PASSWORD=<your-tidb-password>`
+   - `DB_SSL=true` (also auto-enabled for `*.tidbcloud.com` hosts)
+3. Redeploy or visit your Render URL. `Core\DatabaseSeeder` creates the MySQL tables (`database/schema.mysql.sql`) and seeds the demo user automatically on the first request.
+
+### Other Cloud Hosts (Railway / Fly.io)
+- **Railway**: Connect your GitHub repo and attach a **MySQL** service; `config.php` automatically reads Railway's `MYSQLHOST`, `MYSQLPORT`, `MYSQLDATABASE`, `MYSQLUSER`, and `MYSQLPASSWORD` variables.
+- **Fly.io**: Run `fly launch` (detects `Dockerfile`), attach a volume (`fly volumes create shelfmark_data --size 1`) mounted at `/data`, and set `DB_SQLITE_PATH=/data/database.sqlite`.

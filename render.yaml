@@ -1,0 +1,11 @@
+# Render.com Blueprint (render.yaml)
+# Deploys Shelfmark on Render's Free Docker Web Service tier ($0/month, no credit card required).
+services:
+  - type: web
+    name: shelfmark-php
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    envVars:
+      - key: APP_NAME
+        value: Shelfmark
