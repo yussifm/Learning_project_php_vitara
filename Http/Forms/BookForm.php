@@ -1,5 +1,13 @@
 <?php
 
+/*
+|--------------------------------------------------------------------------
+| Book Form Validation Object (Http/Forms/BookForm.php)
+|--------------------------------------------------------------------------
+| Validates both creating and updating a book entry, and provides sanitized()
+| to convert blank optional inputs into clean database NULL values.
+*/
+
 declare(strict_types=1);
 
 namespace Http\Forms;
@@ -9,7 +17,11 @@ use Core\Validator;
 
 class BookForm
 {
-    /** @var array<int, string> */
+    /**
+     * Allowed reading status values stored in the books.status column.
+     *
+     * @var array<int, string>
+     */
     public const array STATUSES = ['want_to_read', 'reading', 'finished'];
 
     /** @var array<string, string> */
@@ -40,6 +52,7 @@ class BookForm
             $this->errors['rating'] = 'Rating must be a whole number from 1 to 5.';
         }
 
+        // Notes are optional, so only enforce the 2,000-char max length when non-empty.
         $notes = $attributes['notes'] ?? '';
         if (is_string($notes) && trim($notes) !== '' && !Validator::string($notes, 1, 2000)) {
             $this->errors['notes'] = 'Notes cannot exceed 2,000 characters.';
@@ -85,6 +98,8 @@ class BookForm
     }
 
     /**
+     * Normalize validated form strings into clean types for PDO INSERT/UPDATE queries.
+     *
      * @return array{title: string, author: string, published_year: ?int, status: string, rating: ?int, notes: ?string}
      */
     public function sanitized(): array

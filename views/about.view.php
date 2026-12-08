@@ -1,4 +1,13 @@
-<?php require base_path('views/partials/head.php'); ?>
+<?php
+/*
+|--------------------------------------------------------------------------
+| Architecture Walkthrough View (views/about.view.php)
+|--------------------------------------------------------------------------
+| In-app reference page mapping every PHP For Beginners concept to the exact
+| files in this project, making it easy to explain the codebase to others.
+*/
+require base_path('views/partials/head.php');
+?>
 
 <div class="container">
     <?php

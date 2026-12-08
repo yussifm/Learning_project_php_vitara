@@ -1,5 +1,13 @@
 <?php
 
+/*
+|--------------------------------------------------------------------------
+| HTTP Status Code Constants (Core/Response.php)
+|--------------------------------------------------------------------------
+| Replaces "magic numbers" like 403 and 404 with readable named constants
+| so authorization and error checks self-document their intent.
+*/
+
 declare(strict_types=1);
 
 namespace Core;

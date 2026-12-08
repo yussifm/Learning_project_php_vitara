@@ -1,4 +1,10 @@
 <?php
+/*
+|--------------------------------------------------------------------------
+| HTTP 403 Forbidden View (views/403.php)
+|--------------------------------------------------------------------------
+| Rendered by abort(403) when authorize() or verify_csrf() blocks access.
+*/
 $heading = 'Unauthorized';
 require base_path('views/partials/head.php');
 ?>

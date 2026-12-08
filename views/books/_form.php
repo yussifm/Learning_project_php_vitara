@@ -1,10 +1,18 @@
 <?php
-/**
- * Shared form inputs for creating and editing a book.
- *
- * @var array<string, string> $errors
- * @var array<string, mixed>|null $book
- */
+
+/*
+|--------------------------------------------------------------------------
+| Shared Book Form Fields Partial (views/books/_form.php)
+|--------------------------------------------------------------------------
+| Reused by both create.view.php and edit.view.php so we do not duplicate
+| input markup or validation error rendering across two templates.
+*/
+
+/** @var array<string, string> $errors */
+/** @var array<string, mixed>|null $book */
+
+// Priority order for pre-filling each field:
+// 1) Flashed old() input (if validation failed on submit), 2) Existing $book value (edit mode), 3) Default.
 $titleValue = old('title', $book['title'] ?? '');
 $authorValue = old('author', $book['author'] ?? '');
 $yearValue = old('published_year', isset($book['published_year']) ? (string) $book['published_year'] : '');
@@ -15,6 +23,7 @@ $notesValue = old('notes', $book['notes'] ?? '');
 
 <div class="field">
     <label class="field-label" for="title">Book Title</label>
+    <?php // Always escape value="..." attributes with e() so quotes in a title cannot break HTML. ?>
     <input
         id="title"
         name="title"
@@ -25,6 +34,7 @@ $notesValue = old('notes', $book['notes'] ?? '');
         value="<?= e((string) $titleValue) ?>"
         placeholder="e.g. Clean Architecture"
     >
+    <?php // Render server-side validation error message if this field failed. ?>
     <?php if (isset($errors['title'])) : ?>
         <p class="field-error"><?= e($errors['title']) ?></p>
     <?php endif; ?>
@@ -70,6 +80,7 @@ $notesValue = old('notes', $book['notes'] ?? '');
     <div class="field">
         <label class="field-label" for="status">Reading Status</label>
         <select id="status" name="status" class="select" required>
+            <?php // Print "selected" on whichever option matches $statusValue. ?>
             <option value="want_to_read" <?= $statusValue === 'want_to_read' ? 'selected' : '' ?>>Want to Read</option>
             <option value="reading" <?= $statusValue === 'reading' ? 'selected' : '' ?>>Reading</option>
             <option value="finished" <?= $statusValue === 'finished' ? 'selected' : '' ?>>Finished</option>
@@ -83,6 +94,7 @@ $notesValue = old('notes', $book['notes'] ?? '');
         <label class="field-label" for="rating">Rating <span class="field-hint">(optional, 1-5)</span></label>
         <select id="rating" name="rating" class="select">
             <option value="" <?= (string) $ratingValue === '' ? 'selected' : '' ?>>Unrated</option>
+            <?php // Loop downward from 5 to 1 to render rating options cleanly. ?>
             <?php for ($r = 5; $r >= 1; $r--) : ?>
                 <option value="<?= $r ?>" <?= (string) $ratingValue === (string) $r ? 'selected' : '' ?>>
                     <?= $r ?> / 5
@@ -97,6 +109,7 @@ $notesValue = old('notes', $book['notes'] ?? '');
 
 <div class="field">
     <label class="field-label" for="notes">Takeaways &amp; Notes <span class="field-hint">(optional)</span></label>
+    <?php // Textareas place their content between tags, still escaped with e() to stop XSS. ?>
     <textarea
         id="notes"
         name="notes"

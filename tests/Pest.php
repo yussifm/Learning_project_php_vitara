@@ -1,12 +1,11 @@
 <?php
 
-declare(strict_types=1);
-
 /*
 |--------------------------------------------------------------------------
-| Test Case
+| Pest Bootstrap Configuration (tests/Pest.php)
 |--------------------------------------------------------------------------
-|
-| Pest loads this file before running tests in tests/Unit.
-|
+| Pest reads this file before executing any tests in tests/Unit/.
+| You can place shared test helpers or base TestCase bindings here as the suite grows.
 */
+
+declare(strict_types=1);

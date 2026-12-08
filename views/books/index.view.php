@@ -1,4 +1,13 @@
-<?php require base_path('views/partials/head.php'); ?>
+<?php
+/*
+|--------------------------------------------------------------------------
+| Books Shelf Index View (views/books/index.view.php)
+|--------------------------------------------------------------------------
+| Displays status filter tabs, a GET search form, a one-time flash success
+| banner, and the user's filtered grid of book cards.
+*/
+require base_path('views/partials/head.php');
+?>
 
 <div class="container">
     <?php
@@ -7,6 +16,7 @@
     require base_path('views/partials/banner.php');
     ?>
 
+    <?php // Show temporary flash banner (set by store/destroy/register) if present. ?>
     <?php if (!empty($flashSuccess)) : ?>
         <div class="flash-banner" role="status">
             <span><?= e($flashSuccess) ?></span>
@@ -15,6 +25,7 @@
 
     <div class="toolbar">
         <div class="filter-tabs" role="navigation" aria-label="Filter by reading status">
+            <?php // Preserve any active search query (?q=...) with urlencode() when switching status tabs. ?>
             <a href="/books<?= $searchQuery !== '' ? '?q=' . urlencode($searchQuery) : '' ?>" class="filter-tab <?= $activeStatus === 'all' ? 'is-active' : '' ?>">
                 All <span class="filter-count"><?= e((string) $counts['all']) ?></span>
             </a>
@@ -29,6 +40,7 @@
             </a>
         </div>
 
+        <?php // GET form puts ?q=... in the URL so filtered search views are bookmarkable. ?>
         <form method="GET" action="/books" class="search-form">
             <?php if ($activeStatus !== 'all') : ?>
                 <input type="hidden" name="status" value="<?= e($activeStatus) ?>">

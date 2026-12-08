@@ -1,4 +1,10 @@
 <?php
+/*
+|--------------------------------------------------------------------------
+| HTTP 404 Not Found View (views/404.php)
+|--------------------------------------------------------------------------
+| Rendered by abort(404) when no route matches or findOrFail() finds no row.
+*/
 $heading = 'Page Not Found';
 require base_path('views/partials/head.php');
 ?>

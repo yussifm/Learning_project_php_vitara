@@ -1,6 +1,16 @@
+# Apache URL Rewriting Rules (public/.htaccess)
+# Used in Docker / Apache hosting so pretty URLs like /books or /login
+# work without writing /index.php in the browser address bar.
 <IfModule mod_rewrite.c>
+    # Turn on Apache's rewrite engine for this directory.
     RewriteEngine On
+
+    # If the requested path does NOT match a real file on disk (e.g. /assets/style.css)...
     RewriteCond %{REQUEST_FILENAME} !-f
+
+    # ...and does NOT match a real directory on disk...
     RewriteCond %{REQUEST_FILENAME} !-d
+
+    # ...forward the request internally to our Front Controller (index.php) and stop ([L]).
     RewriteRule ^ index.php [L]
 </IfModule>

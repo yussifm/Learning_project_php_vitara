@@ -1,11 +1,20 @@
 <?php
 
+/*
+|--------------------------------------------------------------------------
+| Static Container Facade (Core/App.php)
+|--------------------------------------------------------------------------
+| Gives controllers an easy static shortcut—App::resolve(Database::class)—so
+| they do not have to pass the $container variable around manually.
+*/
+
 declare(strict_types=1);
 
 namespace Core;
 
 class App
 {
+    // Holds the single Container instance configured in bootstrap.php.
     protected static Container $container;
 
     public static function setContainer(Container $container): void

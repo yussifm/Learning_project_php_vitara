@@ -1,5 +1,13 @@
 <?php
 
+/*
+|--------------------------------------------------------------------------
+| Automatic Schema & Seed Runner (Core/DatabaseSeeder.php)
+|--------------------------------------------------------------------------
+| Ensures the database tables exist and inserts a demo user + 4 sample books
+| on the very first run, so both local dev and fresh cloud deploys work immediately.
+*/
+
 declare(strict_types=1);
 
 namespace Core;
@@ -11,22 +19,27 @@ class DatabaseSeeder
      */
     public static function ensureReady(Database $db, string $driver): void
     {
+        // Pick the SQL dialect file matching the active PDO driver.
         $schemaFile = $driver === 'mysql'
             ? base_path('database/schema.mysql.sql')
             : base_path('database/schema.sqlite.sql');
 
+        // Strip "--" single-line SQL comments before splitting on ";" so semicolons inside comments never break DDL.
         $sql = file_get_contents($schemaFile);
         if ($sql !== false) {
-            foreach (array_filter(array_map('trim', explode(';', $sql))) as $statement) {
+            $sqlWithoutComments = preg_replace('/--.*$/m', '', $sql) ?? $sql;
+            foreach (array_filter(array_map('trim', explode(';', $sqlWithoutComments))) as $statement) {
                 $db->execRaw($statement . ';');
             }
         }
 
+        // Only seed demo records when the users table is completely empty.
         $row = $db->query('SELECT COUNT(*) AS total FROM users')->find();
         if ((int) ($row['total'] ?? 0) > 0) {
             return;
         }
 
+        // Insert the demo account with a Bcrypt-hashed password (never plain text!).
         $db->query(
             'INSERT INTO users (name, email, password) VALUES (:name, :email, :password)',
             [
@@ -36,6 +49,7 @@ class DatabaseSeeder
             ]
         );
 
+        // Grab the newly created user's primary key ID to link the sample books.
         $userId = (int) $db->lastInsertId();
 
         $sampleBooks = [
@@ -73,6 +87,7 @@ class DatabaseSeeder
             ],
         ];
 
+        // Loop over each sample book and insert it safely with prepared statements.
         foreach ($sampleBooks as $book) {
             $db->query(
                 'INSERT INTO books (user_id, title, author, published_year, status, rating, notes)

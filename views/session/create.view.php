@@ -1,4 +1,13 @@
-<?php require base_path('views/partials/head.php'); ?>
+<?php
+/*
+|--------------------------------------------------------------------------
+| Sign-In View (views/session/create.view.php)
+|--------------------------------------------------------------------------
+| Renders the login form alongside a Demo Account callout so evaluators or
+| students can test the hosted app in one click.
+*/
+require base_path('views/partials/head.php');
+?>
 
 <div class="container container-narrow">
     <?php
@@ -63,6 +72,7 @@
 
 <script>
     (function () {
+        // Convenience helper: populate the demo email/password fields when clicked.
         var btn = document.getElementById('fill-demo-btn');
         if (!btn) return;
         btn.addEventListener('click', function () {

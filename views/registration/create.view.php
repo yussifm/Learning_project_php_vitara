@@ -1,4 +1,13 @@
-<?php require base_path('views/partials/head.php'); ?>
+<?php
+/*
+|--------------------------------------------------------------------------
+| Registration View (views/registration/create.view.php)
+|--------------------------------------------------------------------------
+| Displays the account creation form. Name and email use old() to keep
+| user input after a validation error, while password always stays blank.
+*/
+require base_path('views/partials/head.php');
+?>
 
 <div class="container container-narrow">
     <?php
@@ -46,6 +55,7 @@
 
             <div class="field">
                 <label class="field-label" for="password">Password</label>
+                <?php // Never pre-fill password inputs via old() for security reasons. ?>
                 <input
                     id="password"
                     name="password"

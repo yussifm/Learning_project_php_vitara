@@ -1,3 +1,13 @@
+/*
+|--------------------------------------------------------------------------
+| Shelfmark Editorial Stylesheet (public/assets/style.css)
+|--------------------------------------------------------------------------
+| Single vanilla CSS file (no build step required) using CSS custom properties
+| for a warm monochrome paper palette, serif/sans/mono typography, and pastel
+| status badges.
+*/
+
+/* Design Tokens: colors, font stacks, and crisp border radii */
 :root {
     --bg-canvas: #F7F6F3;
     --bg-surface: #FFFFFF;
@@ -9,6 +19,7 @@
     --text-secondary: #5C5B57;
     --text-muted: #787774;
 
+    /* Desaturated pastel status & alert accents */
     --pastel-red-bg: #FDEBEC;
     --pastel-red-text: #9F2F2D;
     --pastel-blue-bg: #E1F3FE;
@@ -27,6 +38,7 @@
     --radius-lg: 12px;
 }
 
+/* Base Reset */
 *,
 *::before,
 *::after {
@@ -42,6 +54,7 @@ html {
     -webkit-font-smoothing: antialiased;
 }
 
+/* Flex column body keeps the footer pinned to the bottom on short pages */
 body {
     margin: 0;
     min-height: 100vh;
@@ -61,6 +74,7 @@ svg {
     display: block;
 }
 
+/* Centered page containers */
 .container {
     width: 100%;
     max-width: 1040px;
@@ -72,7 +86,7 @@ svg {
     max-width: 720px;
 }
 
-/* Navigation */
+/* Sticky Top Navigation Bar */
 .site-header {
     position: sticky;
     top: 0;
@@ -160,13 +174,13 @@ svg {
     border-radius: var(--radius-sm);
 }
 
-/* Main Content */
+/* Main Content Area */
 .main-content {
     flex: 1;
     padding: 40px 0 72px;
 }
 
-/* Page Banner */
+/* Page Title Banner */
 .page-banner {
     display: flex;
     flex-wrap: wrap;
@@ -253,7 +267,7 @@ svg {
     font-size: 0.8125rem;
 }
 
-/* Cards & Bento Grids */
+/* Cards, Hero & Bento Grid */
 .card {
     background-color: var(--bg-surface);
     border: 1px solid var(--border-hairline);
@@ -295,6 +309,7 @@ svg {
     align-items: center;
 }
 
+/* 12-column asymmetrical grid for home feature cards */
 .bento-grid {
     display: grid;
     grid-template-columns: repeat(12, 1fr);
@@ -349,7 +364,7 @@ svg {
     color: var(--text-primary);
 }
 
-/* Badges & Ratings */
+/* Status Pill Badges & SVG Star Ratings */
 .badge {
     display: inline-flex;
     align-items: center;
@@ -408,7 +423,7 @@ svg {
     color: var(--text-muted);
 }
 
-/* Filter Toolbar & Book Shelf */
+/* Filter Toolbar & Two-Column Book Shelf */
 .toolbar {
     display: flex;
     flex-wrap: wrap;
@@ -510,6 +525,7 @@ svg {
     margin: 0;
 }
 
+/* Clamp card excerpts to 3 lines cleanly */
 .book-excerpt {
     font-size: 0.92rem;
     color: var(--text-secondary);
@@ -529,7 +545,7 @@ svg {
     border-top: 1px solid var(--border-hairline);
 }
 
-/* Forms */
+/* Forms & Validation Error Messages */
 .form-stack {
     display: flex;
     flex-direction: column;
@@ -601,7 +617,7 @@ svg {
     padding-top: 8px;
 }
 
-/* Notices & Alerts */
+/* Flash Banners & Demo Callout */
 .flash-banner {
     display: flex;
     align-items: center;
@@ -638,7 +654,7 @@ svg {
     color: var(--text-secondary);
 }
 
-/* Detail & Guide Views */
+/* Book Detail & Architecture Table */
 .book-detail-notes {
     font-size: 1rem;
     line-height: 1.7;
@@ -734,7 +750,7 @@ svg {
     gap: 12px;
 }
 
-/* Subtle entry reveal */
+/* Gentle Viewport Entry Reveal */
 .reveal {
     opacity: 0;
     transform: translateY(10px);
@@ -754,6 +770,7 @@ svg {
     }
 }
 
+/* Responsive Breakpoints (Tablet & Mobile) */
 @media (max-width: 820px) {
     .col-span-4,
     .col-span-6,

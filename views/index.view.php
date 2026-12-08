@@ -1,8 +1,18 @@
-<?php require base_path('views/partials/head.php'); ?>
+<?php
+/*
+|--------------------------------------------------------------------------
+| Home View (views/index.view.php)
+|--------------------------------------------------------------------------
+| Displays a personalized reading dashboard + "Currently Reading" cards when
+| signed in, or a clean feature overview for guests visiting Shelfmark.
+*/
+require base_path('views/partials/head.php');
+?>
 
 <div class="container">
     <section class="hero-section reveal">
         <p class="page-eyebrow">Personal Reading Ledger</p>
+        <?php // Alternative PHP control syntax (if ... : ... else : ... endif;) keeps mixed HTML readable. ?>
         <?php if ($user = current_user()) : ?>
             <h1 class="hero-title">Welcome back, <?= e($user['name']) ?>.</h1>
             <p class="hero-lead">
@@ -26,6 +36,7 @@
     </section>
 
     <?php if (current_user() !== null) : ?>
+        <?php // Cast integer stats to (string) and escape via e() for consistent safe rendering. ?>
         <section class="stat-grid reveal">
             <div class="stat-card">
                 <div class="stat-label">Total Books</div>
@@ -74,6 +85,7 @@
                                 <?php endif; ?>
                             </div>
                             <div class="book-card-footer">
+                                <?php // render_stars() returns safe pre-built inline SVG markup. ?>
                                 <?= render_stars($book['rating'] !== null ? (int) $book['rating'] : null) ?>
                                 <a href="/book?id=<?= e((string) $book['id']) ?>" class="btn btn-secondary btn-sm">Open Entry</a>
                             </div>
@@ -83,6 +95,7 @@
             </section>
         <?php endif; ?>
     <?php else : ?>
+        <?php // Guest overview bento cards explaining the architecture at a glance. ?>
         <section class="bento-grid">
             <div class="card card-interactive col-span-6 reveal">
                 <p class="page-eyebrow">01 / Custom Micro-Framework</p>

@@ -1,5 +1,12 @@
 <?php
 
+/*
+|--------------------------------------------------------------------------
+| Registration Form Controller (Http/Controllers/registration/create.php)
+|--------------------------------------------------------------------------
+| Renders the sign-up form for guests, passing any flashed validation errors.
+*/
+
 declare(strict_types=1);
 
 use Core\Session;

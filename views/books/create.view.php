@@ -1,4 +1,13 @@
-<?php require base_path('views/partials/head.php'); ?>
+<?php
+/*
+|--------------------------------------------------------------------------
+| Create Book View (views/books/create.view.php)
+|--------------------------------------------------------------------------
+| Renders a POST /books form with a CSRF token and includes _form.php
+| for the shared book input fields.
+*/
+require base_path('views/partials/head.php');
+?>
 
 <div class="container container-narrow">
     <?php
@@ -9,7 +18,9 @@
 
     <div class="card reveal">
         <form method="POST" action="/books" class="form-stack">
+            <?php // Hidden CSRF token required by Core\Router on all non-GET submissions. ?>
             <?= csrf_field() ?>
+            <?php // Set $book = null so _form.php knows we are creating a new entry, not editing. ?>
             <?php $book = null; ?>
             <?php require base_path('views/books/_form.php'); ?>
 

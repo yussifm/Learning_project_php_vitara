@@ -1,5 +1,13 @@
 <?php
 
+/*
+|--------------------------------------------------------------------------
+| Delete Book Controller (Http/Controllers/books/destroy.php)
+|--------------------------------------------------------------------------
+| Handles DELETE /book: confirms the book exists and belongs to the user,
+| deletes the row from the database, flashes feedback, and redirects to /books.
+*/
+
 declare(strict_types=1);
 
 use Core\App;
@@ -13,6 +21,7 @@ $book = $db->query(
     ['id' => (int) ($_POST['id'] ?? 0)]
 )->findOrFail();
 
+// Block deleting another user's book.
 authorize((int) $book['user_id'] === current_user_id());
 
 $db->query(

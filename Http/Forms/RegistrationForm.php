@@ -1,5 +1,13 @@
 <?php
 
+/*
+|--------------------------------------------------------------------------
+| Registration Form Validation Object (Http/Forms/RegistrationForm.php)
+|--------------------------------------------------------------------------
+| Validates name, email, and minimum password length before creating a user.
+| Flashes only name and email on failure so passwords are never stored in session.
+*/
+
 declare(strict_types=1);
 
 namespace Http\Forms;
@@ -31,6 +39,8 @@ class RegistrationForm
     }
 
     /**
+     * Validate input and throw immediately if any field failed.
+     *
      * @param array<string, mixed> $attributes
      */
     public static function validate(array $attributes): static
@@ -42,6 +52,7 @@ class RegistrationForm
 
     public function throw(): never
     {
+        // Flash only safe non-secret fields so the user does not have to re-type name/email.
         ValidationException::throw(
             $this->errors(),
             [
@@ -64,6 +75,9 @@ class RegistrationForm
         return $this->errors;
     }
 
+    /**
+     * Attach a server-side error (such as duplicate email) after initial rule checks pass.
+     */
     public function error(string $field, string $message): static
     {
         $this->errors[$field] = $message;

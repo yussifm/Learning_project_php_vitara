@@ -1,4 +1,13 @@
-<?php require base_path('views/partials/head.php'); ?>
+<?php
+/*
+|--------------------------------------------------------------------------
+| Single Book Detail View (views/books/show.view.php)
+|--------------------------------------------------------------------------
+| Displays full metadata and notes for one book, plus an Edit link and a
+| method-spoofed DELETE form protected by a CSRF token.
+*/
+require base_path('views/partials/head.php');
+?>
 
 <div class="container container-narrow">
     <?php
@@ -44,6 +53,7 @@
         <div class="detail-actions">
             <a href="/books/edit?id=<?= e((string) $book['id']) ?>" class="btn btn-primary">Edit Entry</a>
 
+            <?php // Delete uses POST + _method=DELETE so Core\Router routes it to books/destroy.php. ?>
             <form method="POST" action="/book">
                 <?= csrf_field() ?>
                 <input type="hidden" name="_method" value="DELETE">
